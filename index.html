@@ -19,7 +19,7 @@
   ::selection{background:#b8d9ff}
 
   /* ---------- nav (Apple global nav style) ---------- */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.52));backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 28px rgba(0,0,0,.05)}
   .nav-in{max-width:1024px;margin:0 auto;padding:0 22px;height:48px;display:flex;justify-content:space-between;align-items:center}
   .logo{font-size:15px;font-weight:700;color:var(--black);letter-spacing:-.01em}
   .nav-links{display:flex;gap:30px;font-size:12px}
@@ -35,16 +35,23 @@
   .hero .sub2{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:var(--gray);max-width:720px;margin:16px auto 0;font-weight:500;text-wrap:balance}
   .hero .sub2 strong{color:var(--black)}
   .hero .sub strong{color:var(--black)}
-  .cta{margin-top:22px;font-size:17px;display:flex;gap:28px;justify-content:center}
-  .cta a::after{content:" ›"}
+  .cta{margin-top:26px;font-size:15.5px;display:flex;gap:12px;justify-content:center}
+  .cta a{display:inline-block;padding:10px 22px;border-radius:999px;color:#1d1d1f;font-weight:600;background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),0 8px 22px rgba(31,38,135,.10);transition:transform .25s ease,box-shadow .25s ease}
+  .cta a:hover{text-decoration:none;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 30px rgba(31,38,135,.14)}
+  .cta a::after{content:" ›";color:var(--blue)}
   .badges{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-  .badge{background:var(--tile);border-radius:999px;padding:6px 15px;font-size:13px;color:#333336}
+  .badge{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 14px rgba(31,38,135,.07);border-radius:999px;padding:6px 15px;font-size:13px;color:#333336}
   .badge strong{color:#000}
 
   /* ---------- stats ---------- */
-  .stats{max-width:980px;margin:76px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .glass-band{margin-top:76px;border-radius:28px;padding:22px;background:
+    radial-gradient(420px 200px at 12% 0%,rgba(0,144,255,.20),transparent 65%),
+    radial-gradient(420px 220px at 55% 110%,rgba(162,89,255,.18),transparent 65%),
+    radial-gradient(380px 200px at 92% 10%,rgba(255,138,61,.20),transparent 65%),
+    linear-gradient(120deg,#eef4ff,#fdf1f4 55%,#fff4e8)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:var(--tile);border-radius:20px;padding:28px 12px;text-align:center}
+  .stat{background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.30));border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25),0 12px 28px rgba(60,60,120,.10);border-radius:20px;padding:28px 12px;text-align:center}
   .stat .num{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
   .stat .num em{font-style:normal;font-size:19px;color:var(--gray);font-weight:700}
   .stat .lbl{font-size:12.5px;color:var(--gray);margin-top:6px}
@@ -75,7 +82,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
   .tile.feature .chips{justify-content:center}
   .chip{font-size:12px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 11px;color:#333336}
-  .tile.feature .chip{background:rgba(255,255,255,.12);color:#e8e8ed}
+  .tile.feature .chip{background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e8e8ed}
   .tile .result{font-size:15px;font-weight:600;color:var(--black);margin:12px 0}
   .tile.feature .result{color:#fff}
   .tile .result .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -196,11 +203,13 @@
     </div>
   </section>
 
-  <div class="stats">
-    <div class="stat reveal"><div class="num">39<em> 項目</em></div><div class="lbl">MCPサーバーの検証パス</div></div>
-    <div class="stat reveal"><div class="num">70<em>%</em></div><div class="lbl">Java Bronze 本番スコア</div></div>
-    <div class="stat reveal"><div class="num">19<em> 体</em></div><div class="lbl">編成したAIエージェント</div></div>
-    <div class="stat reveal"><div class="num">4<em> 種</em></div><div class="lbl">使い分けるローカルモデル</div></div>
+  <div class="glass-band reveal">
+    <div class="stats">
+      <div class="stat"><div class="num">39<em> 項目</em></div><div class="lbl">MCPサーバーの検証パス</div></div>
+      <div class="stat"><div class="num">70<em>%</em></div><div class="lbl">Java Bronze 本番スコア</div></div>
+      <div class="stat"><div class="num">19<em> 体</em></div><div class="lbl">編成したAIエージェント</div></div>
+      <div class="stat"><div class="num">4<em> 種</em></div><div class="lbl">使い分けるローカルモデル</div></div>
+    </div>
   </div>
 
   <section id="method">
