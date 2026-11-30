@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本間 ― 制作物ポートフォリオ</title>
+<style>
+  :root{
+    --bg:#0f1722; --surface:#16222f; --surface2:#1b2a3a; --text:#e8eef4; --muted:#9db2c3;
+    --accent:#2fbfa0; --accent2:#f08a1d; --border:#26394c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  header{padding:64px 0 40px;border-bottom:1px solid var(--border)}
+  .kicker{color:var(--accent);font-size:13px;letter-spacing:.18em;font-weight:700}
+  h1{font-size:34px;line-height:1.3;margin:12px 0 8px}
+  .sub{color:var(--muted);font-size:16px;max-width:640px}
+  .badges{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:4px 14px;font-size:13px}
+  .badge strong{color:var(--accent)}
+  section{padding:40px 0 8px}
+  h2{font-size:21px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+  .lead{color:var(--muted);font-size:14.5px;margin-bottom:20px;max-width:680px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.cards{grid-template-columns:1fr} h1{font-size:27px}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px}
+  .card h3{font-size:17px;margin-bottom:4px;line-height:1.45}
+  .card .kind{color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:.08em}
+  .card p{color:var(--muted);font-size:14px;margin:10px 0}
+  .card .tech{font-size:12.5px;color:var(--text);background:var(--surface2);border-radius:8px;padding:8px 12px;margin:12px 0}
+  .card .result{font-size:13.5px;border-left:3px solid var(--accent);padding-left:10px;margin:12px 0}
+  .card .link{font-size:14px;font-weight:700}
+  .note{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;color:var(--muted);font-size:14.5px}
+  .note strong{color:var(--text)}
+  footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">PORTFOLIO</div>
+    <h1>本間 ― AI連携と「作って使う」を実践する制作物集</h1>
+    <p class="sub">2027年4月にIT企業へ入社予定の内定者です。関心の中心は、AI同士・AIと自分の知識をつなぐ仕組み（MCP連携）を作り、実際に使いながら改善すること。将来は、AI連携の仕組みを社内に導入できる社員を目指しています。</p>
+    <div class="badges">
+      <span class="badge">資格：<strong>Java SE Bronze 合格</strong>（2026年11月）</span>
+      <span class="badge">MCPサーバー 自作・公開</span>
+      <span class="badge">AIエージェント分業の設計・運用</span>
+      <span class="badge">ローカルLLM環境の構築</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>制作物</h2>
+    <p class="lead">いずれも「作って終わり」ではなく、自分（または知人の事業）で実際に使い、検証と改善を回したものです。</p>
+    <div class="cards">
+
+      <div class="card">
+        <div class="kind">MCPサーバー ／ Python</div>
+        <h3>AI共通プロフィール＆ノート MCPサーバー</h3>
+        <p>自分のプロフィールやノートを、複数のAIから共通で読み書きできるようにするMCPサーバー。AIごとに知識が分断される問題を、「知識を自分の側に置く」設計で解くことを目的に制作しました。読み書き6ツール、書き込み範囲の制限や上書き禁止などの安全設計つき。</p>
+        <div class="tech">Python / FastMCP（MCP公式SDK）/ stdio</div>
+        <div class="result">検証39項目をパスし、3つのAIクライアントでの動作を実証済み。</div>
+        <a class="link" href="https://github.com/masaopp20040722-hash/notes-mcp-server">GitHubで見る →</a>
+      </div>
+
+      <div class="card">
+        <div class="kind">Webアプリ ／ React</div>
+        <h3>JavaBronzeApp ― 資格対策の学習アプリ</h3>
+        <p>Java SE Bronze対策のために自作した学習Webアプリ。本番形式の模試（60問・65分）、分野別学習（11分野）、AIチューター、回答履歴による苦手分析を備え、自分で使いながら問題の精査と機能追加を繰り返しました。</p>
+        <div class="tech">React / TypeScript / Firebase / Gemini API</div>
+        <div class="result">この学習で本番試験に合格（スコア70%／合格ライン60%、2026年11月29日）。</div>
+        <a class="link" href="https://github.com/masaopp20040722-hash/javabronze-app">GitHubで見る →</a>
+      </div>
+
+      <div class="card">
+        <div class="kind">AIエージェント設計 ／ 実践資料</div>
+        <h3>AI分業フレームワーク（19エージェント体制）</h3>
+        <p>知人の事業支援において、役割の異なる19のAIエージェントを編成し、要件定義・実装・レビュー・運用を分業させた実践の記録。役割分担の設計、安全のための承認分離、失敗から得た運用ルールまでを資料化しました。</p>
+        <div class="tech">エージェント編成設計 / レビュー工程 / 権限分離</div>
+        <div class="result">実際の事業のWebサイト制作・運用で使用した体制です。</div>
+        <span class="link" style="color:var(--muted)">資料として提出（本ページには未掲載）</span>
+      </div>
+
+      <div class="card">
+        <div class="kind">ローカルAI環境 ／ 構築中</div>
+        <h3>ローカルLLM × MCP の個人AI基盤</h3>
+        <p>個人情報をクラウドへ出さないための、自宅PC上のローカルAI環境。ノートの意味検索（埋め込みモデル）、画像読み、日本語特化モデルと思考特化モデルの使い分けまでを構築し、MCPサーバーと組み合わせて使っています。</p>
+        <div class="tech">Ollama / Qwen3 / Swallow / bge-m3 / gemma3</div>
+        <div class="result">モデル比較検証を行い、速度と質の実測に基づいて構成を決定。</div>
+        <span class="link" style="color:var(--muted)">第2作MCPサーバーを開発中</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>制作方法について</h2>
+    <div class="note">
+      各制作物には、<strong>AIを活用した旨を明記</strong>しています。要件定義・設計の判断・動作検証・運用の判断は本人が行い、AIは実装とドキュメント作成の支援に用いました。「AIを使うこと自体を、設計して実践する」のが私の制作スタイルです。
+    </div>
+  </section>
+
+  <footer>
+    <span>GitHub：<a href="https://github.com/masaopp20040722-hash">masaopp20040722-hash</a></span>
+    <span>最終更新：2026年12月</span>
+  </footer>
+
+</div>
+</body>
+</html>
