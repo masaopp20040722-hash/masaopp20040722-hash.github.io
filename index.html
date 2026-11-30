@@ -60,6 +60,9 @@
   @media(max-width:680px){.tiles{grid-template-columns:1fr}}
   .tile{background:var(--tile);border-radius:22px;padding:38px 34px;overflow:hidden}
   .tile.feature{grid-column:1 / -1;background:#000;color:#f5f5f7;text-align:center;padding:52px 34px}
+  .tile.wide{grid-column:1 / -1;text-align:center}
+  .tile.wide p{margin-left:auto;margin-right:auto}
+  .tile.wide .chips{justify-content:center}
   .tile .kind{font-size:12.5px;font-weight:700;letter-spacing:.05em;color:#b64400}
   .tile.feature .kind{color:#f5a94b}
   .tile h3{font-size:clamp(21px,3vw,28px);font-weight:800;letter-spacing:-.01em;line-height:1.25;margin:6px 0 4px}
@@ -150,6 +153,14 @@
         <span class="nolink">事業名・URLは提出資料にのみ記載しています</span>
       </div>
 
+      <div class="tile wide reveal">
+        <div class="kind">このページについて</div>
+        <h3>このポートフォリオ自体も、制作物です</h3>
+        <p>制作物の公開ページとして、構成・文章・デザインを自分で設計し、公開しました。制作物の一覧と要点を1つのURLで渡せる形にしています。</p>
+        <div class="result">公開先：GitHub Pages</div>
+        <a class="link" href="https://github.com/masaopp20040722-hash">GitHubプロフィール</a>
+      </div>
+
       <div class="tile reveal">
         <div class="kind">MCPサーバー ／ PYTHON</div>
         <h3>AI共通プロフィール＆ノート MCPサーバー</h3>
@@ -184,14 +195,6 @@
         <div class="chips"><span class="chip">Ollama</span><span class="chip">Qwen3</span><span class="chip">Swallow</span><span class="chip">bge-m3</span><span class="chip">gemma3</span></div>
         <div class="result">モデル比較検証を行い、速度と質の実測に基づいて構成を決定。</div>
         <span class="nolink">第2作MCPサーバー（意味検索＋Web検索＋ファイル整理）を開発中</span>
-      </div>
-
-      <div class="tile reveal">
-        <div class="kind">このページについて</div>
-        <h3>このポートフォリオ自体も、制作物です</h3>
-        <p class="left">制作物の公開ページとして、構成・文章・デザインを自分で設計し、公開しました。制作物の一覧と要点を1つのURLで渡せる形にしています。</p>
-        <div class="result">公開先：GitHub Pages</div>
-        <a class="link" href="https://github.com/masaopp20040722-hash">GitHubプロフィール</a>
       </div>
 
     </div>
