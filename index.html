@@ -5,107 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>本間 ― 制作物ポートフォリオ</title>
 <meta name="description" content="AI連携（MCP）と「作って使う」を実践する制作物集。MCPサーバー自作、資格対策アプリ、AIエージェント分業の設計・運用、ローカルLLM環境。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
+  /* 最終案：Pro Max案の「章立て＋モノクロ＋青1色＋装飾なし」と、v3の「読みやすさ・仕上げの丁寧さ」の統合
+     - グラデーション／発光／ガラス表現は使わない。アクセントは青 #2563EB の単色のみ
+     - 署名として手書きフォント Caveat を英字の小さな添え書きにだけ使う
+     - 数字は装飾ではなく、罫線の表として事実を並べる */
   :root{
-    --black:#1d1d1f; --gray:#6e6e73; --faint:#86868b; --bg:#fff; --tile:#f5f5f7;
-    --blue:#0066cc; --blue-hover:#0077ed; --border:#d2d2d7;
-    --grad:linear-gradient(94deg,#0090ff 0%,#a259ff 42%,#ff6482 78%,#ff8a3d 100%);
+    --ink:#18181b; --body:#3f3f46; --muted:#71717a; --faint:#a1a1aa;
+    --bg:#fafafa; --card:#ffffff; --soft:#f4f4f5; --accent:#2563eb; --accent-bg:#eff4ff;
+    --border:#e4e4e7; --border-strong:#d4d4d8;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"SF Pro JP","SF Pro Text","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:var(--blue);text-decoration:none}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  ::selection{background:#b8d9ff}
+  .hand{font-family:"Caveat",cursive;color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
-  /* ---------- nav (Apple global nav style) ---------- */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.52));backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 28px rgba(0,0,0,.05)}
-  .nav-in{max-width:1024px;margin:0 auto;padding:0 22px;height:48px;display:flex;justify-content:space-between;align-items:center}
-  .logo{font-size:15px;font-weight:700;color:var(--black);letter-spacing:-.01em}
-  .nav-links{display:flex;gap:30px;font-size:12px}
-  .nav-links a{color:rgba(0,0,0,.8)}
-  .nav-links a:hover{color:#000;text-decoration:none}
+  /* nav */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,250,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-in{max-width:1040px;margin:0 auto;padding:0 24px;height:54px;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:15.5px;font-weight:900;color:var(--ink)}
+  .logo .hand{font-size:21px;margin-left:7px;font-weight:700}
+  .nav-links{display:flex;gap:26px;font-size:13px}
+  .nav-links a{color:var(--body)}
+  @media(max-width:680px){.nav-links a:not(:last-child){display:none}.logo{white-space:nowrap}}
 
-  /* ---------- hero ---------- */
-  .hero{padding:150px 22px 30px;text-align:center}
-  .eyebrow{font-size:17px;font-weight:700;color:#b64400;letter-spacing:.01em}
-  h1{font-size:clamp(46px,9vw,100px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:14px 0 20px}
-  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .sub{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:var(--gray);max-width:720px;margin:0 auto;font-weight:500;text-wrap:balance}
-  .hero .sub2{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:var(--gray);max-width:720px;margin:16px auto 0;font-weight:500;text-wrap:balance}
-  .hero .sub2 strong{color:var(--black)}
-  .hero .sub strong{color:var(--black)}
-  .cta{margin-top:26px;font-size:15.5px;display:flex;gap:12px;justify-content:center}
-  .cta a{display:inline-block;padding:10px 22px;border-radius:999px;color:#1d1d1f;font-weight:600;background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),0 8px 22px rgba(31,38,135,.10);transition:transform .25s ease,box-shadow .25s ease}
-  .cta a:hover{text-decoration:none;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 30px rgba(31,38,135,.14)}
-  .cta a::after{content:" ›";color:var(--blue)}
-  .badges{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-  .badge{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 14px rgba(31,38,135,.07);border-radius:999px;padding:6px 15px;font-size:13px;color:#333336}
-  .badge strong{color:#000}
+  /* hero */
+  .hero{padding:138px 0 0}
+  .hero .intro{font-size:14px;color:var(--muted)}
+  .hero .intro .hand{font-size:25px;margin-right:9px}
+  h1{font-size:clamp(42px,7.6vw,76px);line-height:1.16;font-weight:900;letter-spacing:-.02em;margin:16px 0 20px}
+  .hero .sub{font-size:16.5px;color:var(--body);max-width:660px}
+  .hero .sub strong{color:var(--ink)}
+  .hero-links{margin-top:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:600}
+  .btn{display:inline-block;background:var(--ink);color:#fff;padding:11px 24px;border-radius:8px;font-weight:600}
+  .btn:hover{text-decoration:none;background:#000}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border-strong);border-radius:12px;background:var(--card);margin:44px 0 0;overflow:hidden}
+  @media(max-width:680px){.facts{grid-template-columns:repeat(2,1fr)}}
+  .fact{padding:20px 20px 16px;border-right:1px solid var(--border)}
+  .fact:last-child{border-right:none}
+  @media(max-width:680px){.fact:nth-child(2){border-right:none}.fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--border)}}
+  .fact .num{font-size:35px;font-weight:900;line-height:1.15;letter-spacing:-.02em}
+  .fact .num small{font-size:15px;color:var(--muted);font-weight:600;margin-left:2px}
+  .fact .lbl{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .badges{margin-top:16px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .badges strong{color:var(--ink)}
 
-  /* ---------- stats ---------- */
-  .glass-band{margin-top:76px;border-radius:28px;padding:22px;background:
-    radial-gradient(420px 200px at 12% 0%,rgba(0,144,255,.20),transparent 65%),
-    radial-gradient(420px 220px at 55% 110%,rgba(162,89,255,.18),transparent 65%),
-    radial-gradient(380px 200px at 92% 10%,rgba(255,138,61,.20),transparent 65%),
-    linear-gradient(120deg,#eef4ff,#fdf1f4 55%,#fff4e8)}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.30));border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25),0 12px 28px rgba(60,60,120,.10);border-radius:20px;padding:28px 12px;text-align:center}
-  .stat .num{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-  .stat .num em{font-style:normal;font-size:19px;color:var(--gray);font-weight:700}
-  .stat .lbl{font-size:12.5px;color:var(--gray);margin-top:6px}
+  /* chapters */
+  .chapter{padding:76px 0 8px}
+  .ch-head .hand{font-size:27px;display:block;line-height:1.1}
+  .ch-no{display:block;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:3px}
+  .ch-head h2{display:inline;font-size:clamp(28px,4.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.3}
+  .ch-head .ch-sub{color:var(--muted);font-size:14.5px;margin-left:14px}
+  @media(max-width:680px){.ch-head .ch-sub{display:block;margin:4px 0 0}}
+  .ch-lead{color:var(--body);font-size:15.5px;margin:12px 0 28px;max-width:700px}
+  .next{margin-top:22px;font-size:14px;color:var(--muted)}
+  .next a{font-weight:600}
 
-  /* ---------- sections & tiles ---------- */
-  .wrap{max-width:1024px;margin:0 auto;padding:0 22px}
-  section{padding:84px 0 6px}
-  .sec-eyebrow{font-size:14px;font-weight:700;color:var(--faint);letter-spacing:.04em;text-transform:uppercase}
-  h2{font-size:clamp(32px,5vw,54px);font-weight:800;letter-spacing:-.018em;line-height:1.12;margin:6px 0 10px}
-  .lead{color:var(--gray);font-size:17px;margin-bottom:30px;max-width:720px}
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-  .reveal.on{opacity:1;transform:none}
+  /* works */
+  .feature{background:var(--ink);color:#fafafa;border-radius:14px;padding:38px;display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;margin-bottom:14px}
+  @media(max-width:820px){.feature{grid-template-columns:1fr;padding:28px 22px}}
+  .kind{font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+  .feature .kind{color:#93b4fb}
+  .feature h3{font-size:clamp(23px,3.3vw,30px);font-weight:800;line-height:1.35;margin:7px 0 10px}
+  .feature p{color:#c9c9cf;font-size:14.5px}
+  .card h3{font-size:20.5px;font-weight:800;line-height:1.4;margin:6px 0 7px}
+  ul.points{list-style:none;margin-top:12px}
+  ul.points li{font-size:14px;padding-left:17px;position:relative;margin-bottom:5px;color:#e4e4e7}
+  ul.points li::before{content:"";position:absolute;left:1px;top:.66em;width:6px;height:6px;background:var(--accent)}
+  .card ul.points li{color:var(--body)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+  .tag{font-size:11.5px;border:1px solid var(--border-strong);border-radius:6px;padding:2px 9px;color:var(--body);background:#fff}
+  .feature .tag{border-color:#3f3f46;background:transparent;color:#d4d4d8}
+  .result{margin-top:17px;font-size:14.5px;font-weight:700;background:var(--accent-bg);border-radius:8px;padding:11px 15px;color:var(--ink)}
+  .result b{color:var(--accent)}
+  .feature .result{background:#232329;color:#fafafa}
+  .feature .result b{color:#93b4fb}
+  .note{font-size:12.5px;color:var(--faint);margin-top:11px;display:block}
+  .feature .note{color:#8b8b93}
 
   .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:680px){.tiles{grid-template-columns:1fr}}
-  .tile{background:var(--tile);border-radius:22px;padding:38px 34px;overflow:hidden}
-  .tile.feature{grid-column:1 / -1;background:#000;color:#f5f5f7;text-align:center;padding:52px 34px}
-  .tile.wide{grid-column:1 / -1;text-align:center}
-  .tile.wide p{margin-left:auto;margin-right:auto}
-  .tile.wide .chips{justify-content:center}
-  .tile .kind{font-size:12.5px;font-weight:700;letter-spacing:.05em;color:#b64400}
-  .tile.feature .kind{color:#f5a94b}
-  .tile h3{font-size:clamp(21px,3vw,28px);font-weight:800;letter-spacing:-.01em;line-height:1.25;margin:6px 0 4px}
-  .tile.feature h3{font-size:clamp(26px,4vw,38px)}
-  .tile p{color:var(--gray);font-size:15px;line-height:1.6;margin:10px auto;max-width:620px}
-  .tile.feature p{color:#a1a1a6}
-  .tile p.left{margin-left:0}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-  .tile.feature .chips{justify-content:center}
-  .chip{font-size:12px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 11px;color:#333336}
-  .tile.feature .chip{background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e8e8ed}
-  .tile .result{font-size:15px;font-weight:600;color:var(--black);margin:12px 0}
-  .tile.feature .result{color:#fff}
-  .tile .result .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tile .link{font-size:15px}
-  .tile .link::after{content:" ›"}
-  .nolink{font-size:14px;color:var(--faint)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:27px;display:flex;flex-direction:column}
+  .card p{color:var(--body);font-size:14px}
+  .card .grow{flex:1}
+  .card .link{font-size:14px;font-weight:600;margin-top:13px;display:inline-block}
+  .card.wide{margin-top:14px}
 
-  /* ---------- method ---------- */
-  .method{background:var(--tile);border-radius:22px;padding:44px 38px}
-  .method p{color:#333336;font-size:16.5px;line-height:1.65;max-width:760px}
-  .method strong{color:#000}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+  .banner{margin-top:14px;border:1px solid var(--border);border-radius:14px;background:var(--soft);padding:22px 26px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+  .banner h3{font-size:17px;font-weight:800}
+  .banner p{color:var(--body);font-size:13.5px;max-width:620px}
+  .banner a{font-weight:600;font-size:14px;white-space:nowrap}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:680px){.skills{grid-template-columns:1fr}}
+  .skill{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:23px}
+  .skill h4{font-size:15.5px;font-weight:800;margin-bottom:9px}
+  .skill h4 .hand{font-size:20px;margin-right:7px}
+  .skill ul{list-style:none}
+  .skill li{font-size:13.5px;color:var(--body);padding:5px 0;border-bottom:1px solid var(--border)}
+  .skill li:last-child{border-bottom:none}
+
+  /* method */
+  .method{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:32px;margin-bottom:80px}
+  .method>p{color:var(--body);font-size:15px;max-width:740px}
+  .method>p strong{color:var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
   @media(max-width:680px){.steps{grid-template-columns:1fr}}
-  .step .n{font-size:13px;font-weight:800;color:#b64400;letter-spacing:.06em}
-  .step h4{font-size:17px;font-weight:700;margin:4px 0 5px}
-  .step p{font-size:14px;color:var(--gray)}
+  .step{border-top:2px solid var(--ink);padding-top:14px}
+  .step .n{font-size:12px;font-weight:700;color:var(--accent)}
+  .step h4{font-size:16.5px;font-weight:800;margin:4px 0 5px}
+  .step p{font-size:13.5px;color:var(--body)}
 
-  /* ---------- footer (Apple legal style) ---------- */
-  footer{margin-top:90px;background:var(--tile);color:var(--faint);font-size:12px;line-height:1.5}
-  .foot-in{max-width:1024px;margin:0 auto;padding:20px 22px 30px}
-  .foot-notes{border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px}
-  .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-  .foot-row a{color:#424245}
+  footer{background:var(--ink);color:#a1a1aa;font-size:12.5px}
+  .foot-in{max-width:1040px;margin:0 auto;padding:28px 24px 36px}
+  .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #2e2e33;padding-top:16px;margin-top:14px}
+  .foot-row a{color:#e4e4e7}
+  .preview-tag{position:fixed;right:14px;bottom:14px;z-index:99;background:var(--accent);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:7px 13px}
 </style>
 </head>
 <body>
@@ -114,116 +136,203 @@
   <div class="nav-in">
     <a class="logo" href="#top">本間</a>
     <div class="nav-links">
-      <a href="#works">制作物</a>
-      <a href="#method">制作方法</a>
+      <a href="#ch1">事業の現場</a>
+      <a href="#ch2">自分の道具</a>
+      <a href="#ch3">AIの環境</a>
+      <a href="#skills">できること</a>
       <a href="https://github.com/masaopp20040722-hash">GitHub</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="eyebrow">ポートフォリオ</div>
-  <h1>作って、使って、<br><span class="grad">改善する。</span></h1>
-  <p class="sub">2027年4月にIT企業へ入社予定。関心の中心は、AI同士・AIと自分の知識をつなぐ仕組み（<strong>MCP連携</strong>）を作ることと、AIが働く<strong>環境そのものを構築</strong>すること。</p>
-  <p class="sub2">将来は、<strong>AI連携の仕組みづくりから、AIの導入・環境構築まで担える社員</strong>を目指しています。</p>
-  <div class="cta">
-    <a href="#works">制作物を見る</a>
-    <a href="https://github.com/masaopp20040722-hash">GitHub</a>
-  </div>
-  <div class="badges">
-    <span class="badge">資格：<strong>Java SE Bronze 合格</strong>（2026年11月）</span>
-    <span class="badge">MCPサーバー 自作・公開</span>
-    <span class="badge">AIエージェント分業の設計・運用</span>
-    <span class="badge">AIの作業環境の構築</span>
+  <div class="wrap">
+    <p class="intro">2027年4月、IT企業へ入社予定。本間のポートフォリオです。</p>
+    <h1>作って、使って、改善する。</h1>
+    <p class="sub">関心の中心は、AI同士・AIと自分の知識をつなぐ仕組み（<strong>MCP連携</strong>）を作ることと、AIが働く<strong>環境そのものを構築</strong>すること。将来は、AI連携の仕組みづくりから、AIの導入・環境構築まで担える社員を目指しています。</p>
+    <div class="hero-links">
+      <a class="btn" href="#ch1">制作物を読む</a>
+      <a href="https://github.com/masaopp20040722-hash">GitHub へ →</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="num">39<small>項目</small></div><div class="lbl">MCPサーバーの検証パス</div></div>
+      <div class="fact"><div class="num">70<small>%</small></div><div class="lbl">Java Bronze 本番スコア（合格ライン60%）</div></div>
+      <div class="fact"><div class="num">19<small>体</small></div><div class="lbl">編成したAIエージェント</div></div>
+      <div class="fact"><div class="num">1,400<small>行</small></div><div class="lbl">クーポンシステムの実装規模</div></div>
+    </div>
+    <div class="badges">
+      <span>資格：<strong>Java SE Bronze 合格</strong>（2026年11月）</span>
+      <span>MCPサーバー 自作・公開</span>
+      <span>実在の事業で稼働中のWebサイト</span>
+    </div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <section id="works">
-    <div class="sec-eyebrow reveal">Works</div>
-    <h2 class="reveal">制作物</h2>
-    <p class="lead reveal">いずれも「作って終わり」ではなく、自分（または知人の事業）で実際に使い、検証と改善を回したものです。</p>
+  <section class="chapter" id="ch1">
+    <div class="ch-head">
+      <span class="ch-no">第1章</span>
+      <h2>事業の現場</h2><span class="ch-sub">実在の事業で使われるものを作る</span>
+    </div>
+    <p class="ch-lead">最初の制作物は、知人の事業で今も使われているWebサイトです。「作って終わり」にしないことが、すべての出発点でした。</p>
+
+    <div class="feature">
+      <div>
+        <div class="kind">Webサイト制作 ／ 実在の事業で稼働中</div>
+        <h3>知人の事業の公式サイト 制作・運用</h3>
+        <p>地域の飲食店の「作り手」を動画と記事で紹介するメディア事業の公式サイト。要件定義から運用まで一貫して担当しました。</p>
+        <ul class="points">
+          <li>要件定義・設計・制作・運用を担当</li>
+          <li>友達紹介クーポンの仕組みまで実装</li>
+          <li>役割の異なる19のAIエージェントによる分業体制を構築して制作</li>
+        </ul>
+        <div class="tags"><span class="tag">要件定義</span><span class="tag">設計・制作</span><span class="tag">クーポン機能</span><span class="tag">運用</span></div>
+        <div class="result">実在の事業で<b>稼働中</b>のWebサイトです。</div>
+        <span class="note">事業名・URLは提出資料にのみ記載しています</span>
+      </div>
+      <div aria-hidden="true" style="background:#fff;border-radius:10px;overflow:hidden;color:var(--ink)">
+        <div style="display:flex;gap:6px;align-items:center;padding:9px 13px;background:var(--soft);border-bottom:1px solid var(--border)">
+          <span style="width:9px;height:9px;border-radius:50%;background:#d4d4d8"></span><span style="width:9px;height:9px;border-radius:50%;background:#d4d4d8"></span><span style="width:9px;height:9px;border-radius:50%;background:var(--accent)"></span>
+          <span style="margin-left:8px;flex:1;background:#fff;border:1px solid var(--border);border-radius:5px;font-size:10.5px;color:var(--muted);padding:3px 10px">事業公式サイト（提出資料に記載）</span>
+        </div>
+        <div style="padding:18px">
+          <div style="background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:14px">
+            <div style="height:9px;border-radius:4px;background:#3f3f46;width:56%;margin-bottom:7px"></div>
+            <div style="height:9px;border-radius:4px;background:#c9c9cf;width:38%;margin-bottom:7px"></div>
+            <div style="height:9px;border-radius:4px;background:#c9c9cf;width:44%"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:10px">
+            <div style="height:48px;border:1px solid var(--border);border-radius:8px"></div>
+            <div style="height:48px;border:1px solid var(--border);border-radius:8px"></div>
+            <div style="height:48px;border:1px solid var(--border);border-radius:8px"></div>
+          </div>
+          <div style="margin-top:10px;border:1.5px dashed var(--accent);border-radius:8px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;background:var(--accent-bg)">
+            <div><div style="font-size:12px;font-weight:700;color:var(--accent)">友達紹介クーポン</div><div style="font-size:10.5px;color:var(--muted)">店舗コード 6桁 ／ 利用記録は2年で削除</div></div>
+            <div style="font-size:14px;font-weight:700;letter-spacing:.16em">••••••</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kind">システム構築 ／ Google Apps Script</div>
+      <h3>友達紹介クーポンシステム</h3>
+      <p>公式サイトの掲載店舗で使える紹介クーポンの仕組みを、Google Apps Scriptとスプレッドシートで構築しました（サーバー側・画面側あわせて約1,400行）。</p>
+      <ul class="points">
+        <li>店舗側の利用画面と管理側の画面を実装</li>
+        <li>店舗コードを4桁から6桁に変更し、総当たりへの対策</li>
+        <li>個人情報を含む利用記録は、2年で削除する運用まで設計</li>
+      </ul>
+      <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">スプレッドシート連携</span><span class="tag">セキュリティ設計</span></div>
+      <div class="result">「ページ」ではなく、<b>事業の仕組み</b>そのものを構築した部分です。</div>
+      <span class="note">本サイトの機能として稼働中</span>
+    </div>
+    <p class="next">次は、自分のための道具づくりへ。<a href="#ch2">第2章を読む →</a></p>
+  </section>
+
+  <section class="chapter" id="ch2">
+    <div class="ch-head">
+      <span class="ch-no">第2章</span>
+      <h2>自分の道具</h2><span class="ch-sub">自分の困りごとを道具で解く</span>
+    </div>
+    <p class="ch-lead">次に作ったのは、自分の学習と、AIに知識を持たせるための道具です。どちらも自分で使いながら直しました。</p>
 
     <div class="tiles">
-
-      <div class="tile feature reveal">
-        <div class="kind">WEBサイト制作 ／ 実在の事業で稼働中</div>
-        <h3>知人の事業の公式サイト<br>制作・運用</h3>
-        <p>地域の飲食店の「作り手」を動画と記事で紹介するメディア事業の公式サイト。要件定義・設計・制作・運用までを担当し、友達紹介クーポンの仕組みも含めて実装しました。「作って終わり」ではなく、事業の現場で使われ続けている制作物です。制作にあたっては、役割の異なる19のAIエージェントを編成した分業体制を構築して進めました。</p>
-        <div class="chips"><span class="chip">要件定義</span><span class="chip">設計・制作</span><span class="chip">クーポン機能</span><span class="chip">運用</span></div>
-        <div class="result">実在の事業で<span class="hl">稼働中</span>のWebサイトです。</div>
-        <span class="nolink">事業名・URLは提出資料にのみ記載しています</span>
-      </div>
-
-      <div class="tile wide reveal">
-        <div class="kind">このページについて</div>
-        <h3>このポートフォリオ自体も、制作物です</h3>
-        <p>制作物の公開ページとして、構成・文章・デザインを自分で設計し、公開しました。制作物の一覧と要点を1つのURLで渡せる形にしています。</p>
-        <div class="result">公開先：GitHub Pages</div>
-        <a class="link" href="https://github.com/masaopp20040722-hash">GitHubプロフィール</a>
-      </div>
-
-      <div class="tile reveal">
-        <div class="kind">システム構築 ／ GOOGLE APPS SCRIPT</div>
-        <h3>友達紹介クーポンシステム</h3>
-        <p class="left">上記サイトの掲載店舗で使える紹介クーポンの仕組みを、Google Apps Scriptとスプレッドシートで構築しました（サーバー側・画面側あわせて約1,400行）。店舗側の利用画面と管理側の画面を持ち、店舗コードは総当たりへの対策として4桁から6桁に変更。利用記録に含まれる個人情報は、2年で削除する運用まで設計しています。</p>
-        <div class="chips"><span class="chip">Google Apps Script</span><span class="chip">スプレッドシート連携</span><span class="chip">店舗・管理画面</span><span class="chip">セキュリティ設計</span></div>
-        <div class="result">「ページを作る」ではなく、事業の仕組みそのものを構築した部分です。</div>
-        <span class="nolink">本サイトの機能として稼働中</span>
-      </div>
-
-      <div class="tile reveal">
-        <div class="kind">MCPサーバー ／ PYTHON</div>
+      <div class="card">
+        <div class="kind">MCPサーバー ／ Python</div>
         <h3>AI共通プロフィール＆ノート MCPサーバー</h3>
-        <p class="left">自分のプロフィールやノートを、複数のAIから共通で読み書きできるようにするMCPサーバー。AIごとに知識が分断される問題を、「知識を自分の側に置く」設計で解くことを目的に制作しました。読み書き6ツール、書き込み範囲の制限や上書き禁止などの安全設計つき。</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">FastMCP（MCP公式SDK）</span><span class="chip">stdio</span></div>
-        <div class="result">検証39項目をパスし、3つのAIクライアントでの動作を実証済み。</div>
-        <a class="link" href="https://github.com/masaopp20040722-hash/notes-mcp-server">GitHubで見る</a>
+        <p>自分のプロフィールやノートを、複数のAIから共通で読み書きできるようにするMCPサーバー。AIごとに知識が分断される問題を、「知識を自分の側に置く」設計で解くことを目的に制作しました。</p>
+        <ul class="points">
+          <li>読み書き6ツール、安全設計（範囲制限・上書き禁止）つき</li>
+          <li>3つのAIクライアントで動作を実証</li>
+        </ul>
+        <div class="grow"></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastMCP（MCP公式SDK）</span><span class="tag">stdio</span></div>
+        <div class="result">検証 <b>39項目</b> をパス</div>
+        <a class="link" href="https://github.com/masaopp20040722-hash/notes-mcp-server">GitHubで見る →</a>
       </div>
 
-      <div class="tile reveal">
-        <div class="kind">WEBアプリ ／ REACT</div>
+      <div class="card">
+        <div class="kind">Webアプリ ／ React</div>
         <h3>JavaBronzeApp</h3>
-        <p class="left">Java SE Bronze対策のために自作した学習Webアプリ。本番形式の模試（60問・65分）、分野別学習（11分野）、AIチューター、回答履歴による苦手分析を備え、自分で使いながら問題の精査と機能追加を繰り返しました。</p>
-        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Firebase</span><span class="chip">Gemini API</span></div>
-        <div class="result">この学習で本番試験に合格。スコア70%（合格ライン60%）。</div>
-        <a class="link" href="https://github.com/masaopp20040722-hash/javabronze-app">GitHubで見る</a>
+        <p>Java SE Bronze対策のために自作した学習Webアプリ。自分で使いながら問題の精査と機能追加を繰り返しました。</p>
+        <ul class="points">
+          <li>本番形式の模試（60問・65分）と分野別学習（11分野）</li>
+          <li>AIチューターと、回答履歴による苦手分析</li>
+        </ul>
+        <div class="grow"></div>
+        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">Gemini API</span></div>
+        <div class="result">この学習で本番試験に <b>合格（70%）</b></div>
+        <a class="link" href="https://github.com/masaopp20040722-hash/javabronze-app">GitHubで見る →</a>
       </div>
+    </div>
+    <p class="next">最後は、AIが働く環境そのものへ。<a href="#ch3">第3章を読む →</a></p>
+  </section>
 
-      <div class="tile reveal">
+  <section class="chapter" id="ch3">
+    <div class="ch-head">
+      <span class="ch-no">第3章</span>
+      <h2>AIの環境</h2><span class="ch-sub">AIが働く環境を自分で構築する</span>
+    </div>
+    <p class="ch-lead">行き着いたのは、AIを使う側ではなく、AIが働く環境を作る側の実践でした。</p>
+
+    <div class="tiles">
+      <div class="card">
         <div class="kind">AIエージェント設計 ／ 実践資料</div>
         <h3>AI分業フレームワーク</h3>
-        <p class="left">上記の公式サイト制作を支えた制作体制の記録です。役割の異なる19のAIエージェントを編成し、要件定義・実装・レビュー・運用を分業させました。役割分担の設計、安全のための承認分離、失敗から得た運用ルールまでを資料化しています。</p>
-        <div class="chips"><span class="chip">エージェント編成設計</span><span class="chip">AI作業環境の構築</span><span class="chip">レビュー工程</span><span class="chip">権限分離</span></div>
-        <div class="result">実際の事業のWebサイト制作・運用で使用した体制です。</div>
-        <span class="nolink">資料として提出（本ページには未掲載）</span>
+        <p>公式サイト制作を支えた制作体制の記録。役割分担の設計から、失敗で得た運用ルールまでを資料化しています。</p>
+        <ul class="points">
+          <li>19のAIエージェントで要件定義・実装・レビュー・運用を分業</li>
+          <li>安全のための承認分離・権限分離を設計</li>
+        </ul>
+        <div class="grow"></div>
+        <div class="tags"><span class="tag">エージェント編成設計</span><span class="tag">AI作業環境の構築</span><span class="tag">レビュー工程</span><span class="tag">権限分離</span></div>
+        <div class="result">実際の事業の制作・運用で <b>使用した体制</b></div>
+        <span class="note">資料として提出（本ページには未掲載）</span>
       </div>
 
-      <div class="tile wide reveal">
+      <div class="card">
         <div class="kind">ローカルAI環境 ／ MCP連携</div>
         <h3>ローカルLLM × MCP の個人AI基盤</h3>
-        <p>個人情報をクラウドへ出さないための、自宅PC上のローカルAI環境。ノートの意味検索（埋め込みモデル）、画像読み、日本語特化モデルと思考特化モデルの使い分けまでを構築し、MCPサーバーと組み合わせて使っています。モデル選定から接続設定・運用ルールまで、AIの作業環境そのものを自分で構築した実践です。</p>
-        <div class="chips"><span class="chip">Ollama</span><span class="chip">Qwen3</span><span class="chip">Swallow</span><span class="chip">bge-m3</span><span class="chip">gemma3</span></div>
-        <div class="result">モデル比較検証を行い、速度と質の実測に基づいて構成を決定。第2作MCPサーバー（意味検索＋Web検索＋ファイル整理）も完成し、全工程の実証を終えています。</div>
+        <p>個人情報をクラウドへ出さないための、自宅PC上のローカルAI環境。ノートの意味検索、画像読み、日本語特化モデルと思考特化モデルの使い分けまでを構築し、MCPサーバーと組み合わせて使っています。</p>
+        <ul class="points">
+          <li>モデル比較を実測し、速度と質で構成を決定</li>
+          <li>第2作MCPサーバー（意味検索＋Web検索＋ファイル整理）も完成・実証済み</li>
+        </ul>
+        <div class="grow"></div>
+        <div class="tags"><span class="tag">Ollama</span><span class="tag">Qwen3</span><span class="tag">Swallow</span><span class="tag">bge-m3</span><span class="tag">gemma3</span></div>
+        <div class="result">AIの作業環境そのものを <b>自分で構築</b> した実践</div>
       </div>
+    </div>
 
+    <div class="banner">
+      <div>
+        <h3>このポートフォリオ自体も、制作物です</h3>
+        <p>構成・文章・デザインを自分で設計し、GitHub Pagesで公開。制作物の一覧と要点を1つのURLで渡せる形にしています。</p>
+      </div>
+      <a href="https://github.com/masaopp20040722-hash">GitHubプロフィール →</a>
     </div>
   </section>
 
-  <div class="glass-band reveal">
-    <div class="stats">
-      <div class="stat"><div class="num">39<em> 項目</em></div><div class="lbl">MCPサーバーの検証パス</div></div>
-      <div class="stat"><div class="num">70<em>%</em></div><div class="lbl">Java Bronze 本番スコア</div></div>
-      <div class="stat"><div class="num">19<em> 体</em></div><div class="lbl">編成したAIエージェント</div></div>
-      <div class="stat"><div class="num">4<em> 種</em></div><div class="lbl">使い分けるローカルモデル</div></div>
+  <section class="chapter" id="skills">
+    <div class="ch-head">
+      <h2>できること</h2><span class="ch-sub">制作物の中で実際に使ったものだけ</span>
     </div>
-  </div>
+    <p class="ch-lead"></p>
+    <div class="skills">
+      <div class="skill"><h4>開発</h4><ul><li>Python（MCPサーバー開発）</li><li>React / TypeScript</li><li>Google Apps Script</li><li>HTML / CSS（本ページ）</li></ul></div>
+      <div class="skill"><h4>AI活用・環境構築</h4><ul><li>MCP（Model Context Protocol）連携</li><li>AIエージェントの分業設計</li><li>ローカルLLM環境（Ollama）の構築・運用</li><li>意味検索（埋め込みモデル）</li></ul></div>
+      <div class="skill"><h4>進め方</h4><ul><li>要件定義から運用までの一貫対応</li><li>検証項目を決めた動作確認・実測</li><li>セキュリティと個人情報の運用設計</li><li>AI活用の明記と相互レビュー</li></ul></div>
+    </div>
+  </section>
 
-  <section id="method">
-    <div class="sec-eyebrow reveal">Method</div>
-    <h2 class="reveal">制作方法について</h2>
-    <div class="method reveal">
+  <section class="chapter" id="method">
+    <div class="ch-head">
+      <h2>制作方法について</h2>
+    </div>
+    <p class="ch-lead"></p>
+    <div class="method">
       <p>各制作物には、<strong>AIを活用した旨を明記</strong>しています。要件定義・設計の判断・動作検証・運用の判断は本人が行い、AIは実装とドキュメント作成の支援に用いました。「AIを使うこと自体を、設計して実践する」のが私の制作スタイルです。</p>
       <div class="steps">
         <div class="step"><div class="n">STEP 1</div><h4>課題を自分の言葉で定義</h4><p>困りごとを観察し、何を解くのかを先に決める。道具ありきでは始めない。</p></div>
@@ -237,9 +346,7 @@
 
 <footer>
   <div class="foot-in">
-    <div class="foot-notes">
-      掲載している制作物の詳細・ソースコードは、各GitHubリポジトリをご覧ください。AI分業フレームワークは資料として別途提出します（本ページには未掲載）。
-    </div>
+    <div>掲載している制作物の詳細・ソースコードは、各GitHubリポジトリをご覧ください。AI分業フレームワークは資料として別途提出します（本ページには未掲載）。</div>
     <div class="foot-row">
       <span>GitHub：<a href="https://github.com/masaopp20040722-hash">masaopp20040722-hash</a></span>
       <span>最終更新：2026年12月</span>
@@ -247,11 +354,5 @@
   </div>
 </footer>
 
-<script>
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
-  }), { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
 </body>
 </html>
