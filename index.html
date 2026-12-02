@@ -31,6 +31,9 @@
   .nav-links{display:flex;gap:26px;font-size:13px}
   .nav-links a{color:var(--body)}
   @media(max-width:680px){.nav-links a:not(:last-child){display:none}.logo{white-space:nowrap}}
+  @media(max-width:820px){.br-pc{display:none}}
+  h2,h3{text-wrap:balance}
+  .nb{white-space:nowrap}
 
   /* hero */
   .hero{padding:138px 0 0}
@@ -205,7 +208,7 @@
   <div class="wrap">
     <p class="intro">2027年4月、IT企業へ入社予定。</p>
     <h1>ポートフォリオ</h1>
-    <p class="sub">関心の中心は、AI同士・AIと自分の知識をつなぐ仕組み（<strong>MCP連携</strong>）を作ることと、AIが働く<strong>環境そのものを構築</strong>すること。将来は、AI連携の仕組みづくりから、AIの導入・環境構築まで担える社員を目指しています。</p>
+    <p class="sub">関心の中心は、AI同士・AIと自分の知識をつなぐ仕組み（<strong>MCP連携</strong>）を作ることと、<br class="br-pc">AIが働く<strong>環境そのものを構築</strong>すること。将来は、AI連携の仕組みづくりから、<br class="br-pc">AIの導入・環境構築まで担える社員を目指しています。</p>
     <div class="hero-links">
       <a class="btn" href="#ch1">制作物を読む</a>
       <a href="https://github.com/masaopp20040722-hash">GitHub へ →</a>
@@ -235,8 +238,8 @@
     <div class="feature">
       <div>
         <div class="kind">Webサイト制作 ／ 実在の事業で稼働中</div>
-        <h3>知人の事業の公式サイト 制作・運用</h3>
-        <p>地域の飲食店の「作り手」を動画と記事で紹介するメディア事業の公式サイト。要件定義から運用まで一貫して担当しました。</p>
+        <h3>知人の事業の公式サイト<br class="br-pc">制作・運用</h3>
+        <p>地域の飲食店の「作り手」を動画と記事で紹介するメディア事業の<span class="nb">公式サイト</span>。要件定義から運用まで一貫して担当しました。</p>
         <ul class="points">
           <li>要件定義・設計・制作・運用を担当</li>
           <li>友達紹介クーポンの仕組みまで実装</li>
@@ -273,20 +276,20 @@
     <div class="card">
       <div class="kind">システム構築 ／ Google Apps Script</div>
       <h3>友達紹介クーポンシステム</h3>
-      <p>公式サイトの掲載店舗で使える紹介クーポンの仕組みを、Google Apps Scriptとスプレッドシートで構築しました（サーバー側・画面側あわせて約1,400行）。</p>
+      <p>公式サイトの掲載店舗で使える紹介クーポンの仕組みを、<br class="br-pc">Google Apps Scriptとスプレッドシートで構築しました（サーバー側・画面側あわせて約1,400行）。</p>
       <ul class="points">
         <li>店舗側の利用画面と管理側の画面を実装</li>
         <li>店舗コードを4桁から6桁に変更し、総当たりへの対策</li>
         <li>個人情報を含む利用記録は、2年で削除する運用まで設計</li>
       </ul>
       <div class="c-flow">
-        <div class="c-step"><span class="n">STEP 1</span><b>招待リンクを送る</b><p>紹介したい人が、友達に招待リンクを共有する</p></div>
+        <div class="c-step"><span class="n">STEP 1</span><b>招待リンクを送る</b><p>紹介したい人が、<br class="br-pc">友達に招待リンクを共有する</p></div>
         <span class="c-arrow">→</span>
-        <div class="c-step"><span class="n">STEP 2</span><b>クーポンを受け取る</b><p>リンクからクーポンを取得。「このお店に来たのは？」への回答が必須</p></div>
+        <div class="c-step"><span class="n">STEP 2</span><b>クーポンを受け取る</b><p>リンクからクーポンを取得。<br class="br-pc">「このお店に来たのは？」への<br class="br-pc">回答が必須</p></div>
         <span class="c-arrow">→</span>
-        <div class="c-step"><span class="n">STEP 3</span><b>お店で使う</b><p>店舗コード（6桁）で確認して使用を記録。コードの試行回数はロックの中で数え、総当たりを防ぐ</p></div>
+        <div class="c-step"><span class="n">STEP 3</span><b>お店で使う</b><p>店舗コード（6桁）で確認して<br class="br-pc">使用を記録。コードの試行回数は<br class="br-pc">ロックの中で数え、<br class="br-pc">総当たりを防ぐ</p></div>
         <span class="c-arrow">→</span>
-        <div class="c-step"><span class="n">STEP 4</span><b>集計と削除</b><p>お店の画面は集計だけを表示。最後の利用から2年たった記録は、個人情報を消す</p></div>
+        <div class="c-step"><span class="n">STEP 4</span><b>集計と削除</b><p>お店の画面は集計だけを表示。<br class="br-pc">最後の利用から2年たった<br class="br-pc">記録は、個人情報を消す</p></div>
       </div>
       <div class="d-note">来店経路などの顧客情報は、個人を特定しない形で収集します。お店側に見えるのは、集計だけです。</div>
       <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">スプレッドシート連携</span><span class="tag">セキュリティ設計</span></div>
@@ -305,7 +308,7 @@
       <div class="card">
         <div class="kind">MCPサーバー ／ Python</div>
         <h3>AI共通プロフィール＆ノート MCPサーバー</h3>
-        <p>自分のプロフィールやノートを、複数のAIから共通で読み書きできるようにするMCPサーバー。AIごとに知識が分断される問題を、「知識を自分の側に置く」設計で解くことを目的に制作しました。</p>
+        <p>自分のプロフィールやノートを、複数のAIから<br class="br-pc">共通で読み書きできるようにするMCPサーバー。<br class="br-pc">AIごとに知識が分断される問題を、<br class="br-pc">「知識を自分の側に置く」設計で解くことを目的に制作しました。</p>
         <ul class="points">
           <li>読み書き6ツール、安全設計（範囲制限・上書き禁止）つき</li>
           <li>3つのAIクライアントで動作を実証</li>
@@ -319,7 +322,7 @@
       <div class="card">
         <div class="kind">Webアプリ ／ React</div>
         <h3>JavaBronzeApp</h3>
-        <p>Java SE Bronze対策のために自作した学習Webアプリ。自分で使いながら問題の精査と機能追加を繰り返しました。</p>
+        <p>Java SE Bronze対策のために自作した学習Webアプリ。<br class="br-pc">自分で使いながら問題の精査と機能追加を繰り返しました。</p>
         <ul class="points">
           <li>本番形式の模試（60問・65分）と分野別学習（11分野）</li>
           <li>AIチューターと、回答履歴による苦手分析</li>
@@ -342,13 +345,13 @@
     <div class="card wide flush">
       <div class="kind">AIエージェント設計・運用</div>
       <h3>AI分業フレームワーク</h3>
-      <p>知人の事業サイトの構築・運用を、役割の異なる19のAIエージェントの分業体制で回した仕組みです。核は「読む係」と「直す担当」の分離。係はチェックと提案だけを行い、実際にファイルを変更するのはメイン担当だけに絞りました。あわせて、必要な係だけを呼ぶことでトークン消費を抑える、効率化も設計の狙いのひとつです。</p>
+      <p>知人の事業サイトの構築・運用を、役割の異なる19のAIエージェントの分業体制で回した仕組みです。核は「読む係」と「直す担当」の分離。<br class="br-pc">係はチェックと提案だけを行い、実際にファイルを変更するのはメイン担当だけに絞りました。<br class="br-pc">あわせて、必要な係だけを呼ぶことでトークン消費を抑える、効率化も設計の狙いのひとつです。</p>
 
       <div class="diagram">
         <div class="org">
           <div class="o-box top"><b>人（自分）</b><span>依頼する ・ 最後に公開してよいか承認する</span></div>
           <div class="o-link"><i></i><em>依頼 ／ 承認</em><i></i></div>
-          <div class="o-box main"><b>メイン担当 ― 司令塔（最上位モデル）</b><span>仕事の振り分け（呼ぶ係の数でトークン消費も調整） ・ 提案を採用するか判断 ・ 実際にファイルを変更する唯一の担当</span></div>
+          <div class="o-box main"><b>メイン担当 ― 司令塔（最上位モデル）</b><span>仕事の振り分け（呼ぶ係の数でトークン消費も調整） ・ 提案を採用するか判断 ・<br class="br-pc">実際にファイルを変更する唯一の担当</span></div>
           <div class="o-link"><i></i><em>チェックを頼む ↓　↑ 戻ってくるのは提案だけ</em><i></i></div>
           <div class="o-group">
             <div class="o-group-head"><b>係 19体 ― 全員「読み取り専用」</b><span>専門分野ごとにチェックし、問題点と変更提案を返す。ファイルは一切変更しない</span></div>
@@ -372,17 +375,17 @@
       </div>
 
       <ul class="points">
-        <li>トークン効率化：全員を毎回動かさず、依頼の重さで呼ぶ係の数を絞る（軽い依頼はメイン担当だけ）。モデルも作業の重さで振り分け、探し物などの単純作業は軽量モデル、レビューや校正は中位モデル、設計・判断・変更は最上位モデルに寄せて、無駄なトークン消費を抑えた</li>
+        <li>トークン効率化：全員を毎回動かさず、依頼の重さで呼ぶ係の数を絞る（軽い依頼はメイン担当だけ）。<br class="br-pc">モデルも作業の重さで振り分け、探し物などの単純作業は軽量モデル、レビューや校正は中位モデル、<br class="br-pc">設計・判断・変更は最上位モデルに寄せて、無駄なトークン消費を抑えた</li>
         <li>安全設計：削除しようとしたら自動で止まるガード、外部連携の権限は必要最小限に限定</li>
       </ul>
       <div class="tags"><span class="tag">エージェント編成設計</span><span class="tag">承認分離・権限分離</span><span class="tag">レビュー工程</span><span class="tag">運用ルール設計</span><span class="tag">トークン効率化</span></div>
-      <div class="result">この体制で事業サイトとクーポンの仕組みを構築・運用。公開前チェックは、サイトをわざと12か所壊して <b>12件すべて検出・誤検出0件</b> を確認してから採用</div>
+      <div class="result">この体制で事業サイトとクーポンの仕組みを構築・運用。<br class="br-pc">公開前チェックは、サイトをわざと12か所壊して <b>12件すべて検出・誤検出0件</b> を確認してから採用</div>
     </div>
 
     <div class="card wide">
       <div class="kind">ローカルAI環境 ／ MCP連携</div>
       <h3>ローカルLLM × MCP の個人AI基盤</h3>
-      <p>個人情報をクラウドへ出さないための、自宅PC上のローカルAI環境。ノートの意味検索、画像読み、日本語特化モデルと思考特化モデルの使い分けまでを構築し、MCPサーバーと組み合わせて使っています。</p>
+      <p>個人情報をクラウドへ出さないための、自宅PC上のローカルAI環境。<br class="br-pc">ノートの意味検索、画像読み、日本語特化モデルと思考特化モデルの使い分けまでを構築し、<br class="br-pc">MCPサーバーと組み合わせて使っています。</p>
       <ul class="points">
         <li>モデル比較を実測し、速度と質で構成を決定</li>
         <li>第2作MCPサーバー（意味検索＋Web検索＋ファイル整理）も完成・実証済み</li>
@@ -394,7 +397,7 @@
     <div class="banner">
       <div>
         <h3>このポートフォリオ自体も、制作物です</h3>
-        <p>構成・文章・デザインを自分で設計し、GitHub Pagesで公開。制作物の一覧と要点を1つのURLで渡せる形にしています。</p>
+        <p>構成・文章・デザインを自分で設計し、GitHub Pagesで公開。<br class="br-pc">制作物の一覧と要点を1つのURLで渡せる形にしています。</p>
       </div>
       <a href="https://github.com/masaopp20040722-hash">GitHubプロフィール →</a>
     </div>
@@ -418,11 +421,11 @@
     </div>
     <p class="ch-lead"></p>
     <div class="method">
-      <p>各制作物には、<strong>AIを活用した旨を明記</strong>しています。要件定義・設計の判断・動作検証・運用の判断は本人が行い、AIは実装とドキュメント作成の支援に用いました。「AIを使うこと自体を、設計して実践する」のが私の制作スタイルです。</p>
+      <p>各制作物には、<strong>AIを活用した旨を明記</strong>しています。<br class="br-pc">要件定義・設計の判断・動作検証・運用の判断は本人が行い、<br class="br-pc">AIは実装とドキュメント作成の支援に用いました。<br class="br-pc">「AIを使うこと自体を、設計して実践する」のが私の制作スタイルです。</p>
       <div class="steps">
-        <div class="step"><div class="n">STEP 1</div><h4>課題を自分の言葉で定義</h4><p>困りごとを観察し、何を解くのかを先に決める。道具ありきでは始めない。</p></div>
-        <div class="step"><div class="n">STEP 2</div><h4>AIと分業して作る</h4><p>実装と一次ドラフトはAI、設計判断とレビューは本人。相互レビューで品質を担保する。</p></div>
-        <div class="step"><div class="n">STEP 3</div><h4>実測して直す</h4><p>検証項目を決めて数字で確認し、失敗は運用ルールに変えて次に活かす。</p></div>
+        <div class="step"><div class="n">STEP 1</div><h4>課題を自分の言葉で定義</h4><p>困りごとを観察し、何を解くのかを先に決める。<br class="br-pc">道具ありきでは始めない。</p></div>
+        <div class="step"><div class="n">STEP 2</div><h4>AIと分業して作る</h4><p>実装と一次ドラフトはAI、<br class="br-pc">設計判断とレビューは本人。<br class="br-pc">相互レビューで品質を担保する。</p></div>
+        <div class="step"><div class="n">STEP 3</div><h4>実測して直す</h4><p>検証項目を決めて数字で確認し、<br class="br-pc">失敗は運用ルールに変えて次に活かす。</p></div>
       </div>
     </div>
   </section>
