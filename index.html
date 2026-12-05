@@ -241,14 +241,6 @@
   #skills .motif-dots{right:auto;left:-24px}
   .shimmer{animation:shimmer 6s ease-in-out infinite alternate}
   @keyframes shimmer{from{opacity:.3}to{opacity:.95}}
-  body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.032;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
-  .marquee{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:9px 0;margin-top:8px}
-  .mq-track{display:flex;width:max-content;animation:mq 48s linear infinite}
-  .marquee:hover .mq-track{animation-play-state:paused}
-  .mq-group{display:flex;align-items:center}
-  .mq-group span{padding:0 24px;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
-  .mq-group .mq-dot{padding:0;font-size:7px;color:var(--accent)}
-  @keyframes mq{to{transform:translateX(-50%)}}
   .h1c{display:inline-block;opacity:0;filter:blur(7px);transform:translateY(9px);transition:opacity .95s ease,filter .95s ease,transform .95s ease}
   .hero h1.on .h1c{opacity:1;filter:blur(0);transform:none}
   .card,.feature,.banner,.method{position:relative;overflow:hidden}
@@ -267,12 +259,6 @@
   .orbit-spin{transform-box:fill-box;transform-origin:center;animation:orbitspin 70s linear infinite}
   @keyframes orbitspin{to{transform:rotate(360deg)}}
   footer{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px}
-  .marquee.rev{border-bottom:none;margin-top:12px}
-  .marquee.rev .mq-track{animation-direction:reverse}
-  .scroll-hint{margin:16px auto 2px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700}
-  .scroll-hint i{display:block;width:1.5px;height:28px;background:var(--border-strong);position:relative;overflow:hidden}
-  .scroll-hint i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--accent);animation:shint 2.2s ease-in-out infinite}
-  @keyframes shint{0%{top:-40%}60%,100%{top:105%}}
   .ch-head h2{background-image:linear-gradient(var(--accent),var(--accent));background-size:0% 3px;background-repeat:no-repeat;background-position:left calc(100% - 1px);transition:background-size 1.1s ease .2s;padding-bottom:3px}
   .ch-head.in h2,.ch-head.seen h2{background-size:100% 3px}
   .hero{overflow:hidden}
@@ -281,7 +267,6 @@
   .dash-ring .dr-in{stroke-dasharray:2 6}
   .dash-ring .dr-acc{fill:#0066cc;stroke:none}
   .dash-spin{transform-box:fill-box;transform-origin:center;animation:orbitspin 90s linear infinite}
-  .banner{background-image:repeating-linear-gradient(45deg,rgba(20,20,30,.032) 0 2px,transparent 2px 14px)}
   #skills .motif-dots::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#c9c9d6 1.6px,transparent 1.7px);background-size:26px 26px;background-position:9px 11px;animation:shimmer 9s ease-in-out infinite alternate-reverse}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -289,8 +274,7 @@
     .btn,.demobtn,.card,.nav-links a::after{transition:none}
     .c-arrow,.o-pub .p-arrow,.o-link i{animation:none}
     .beam::after,.shimmer{animation:none}
-    .mq-track,.orbit-spin{animation:none}
-    .dash-spin,.scroll-hint i::after{animation:none}
+    .orbit-spin{animation:none}
   }
 </style>
 </head>
@@ -331,14 +315,12 @@
       <span>MCPサーバー 自作・公開</span>
       <span>実在の事業で稼働中のWebサイト</span>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span>スクロール</span><i></i></div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <div class="marquee" aria-hidden="true"><div class="mq-track"><div class="mq-group"><span>MCPサーバー開発</span><span class="mq-dot">●</span><span>AIエージェント分業（19体）</span><span class="mq-dot">●</span><span>Python</span><span class="mq-dot">●</span><span>React・TypeScript</span><span class="mq-dot">●</span><span>Google Apps Script</span><span class="mq-dot">●</span><span>ローカルLLM運用</span><span class="mq-dot">●</span><span>検証と実測</span><span class="mq-dot">●</span><span>GitHub Pages</span><span class="mq-dot">●</span></div><div class="mq-group"><span>MCPサーバー開発</span><span class="mq-dot">●</span><span>AIエージェント分業（19体）</span><span class="mq-dot">●</span><span>Python</span><span class="mq-dot">●</span><span>React・TypeScript</span><span class="mq-dot">●</span><span>Google Apps Script</span><span class="mq-dot">●</span><span>ローカルLLM運用</span><span class="mq-dot">●</span><span>検証と実測</span><span class="mq-dot">●</span><span>GitHub Pages</span><span class="mq-dot">●</span></div></div></div>
-
+  
   <section class="chapter" id="ch1">
     <div class="beam" aria-hidden="true"></div>
     <div class="motif-dots" aria-hidden="true"></div>
@@ -563,7 +545,6 @@
   </section>
 
 </main>
-<div class="marquee rev" aria-hidden="true"><div class="mq-track"><div class="mq-group"><span>139件の構築・運用記録</span><span class="mq-dot">●</span><span>12/12件 すべて検出・誤検出0件</span><span class="mq-dot">●</span><span>本番試験 70%で合格</span><span class="mq-dot">●</span><span>検証 39項目をパス</span><span class="mq-dot">●</span><span>19体のAIエージェント分業</span><span class="mq-dot">●</span><span>実在の事業で稼働中のサイト</span><span class="mq-dot">●</span></div><div class="mq-group"><span>139件の構築・運用記録</span><span class="mq-dot">●</span><span>12/12件 すべて検出・誤検出0件</span><span class="mq-dot">●</span><span>本番試験 70%で合格</span><span class="mq-dot">●</span><span>検証 39項目をパス</span><span class="mq-dot">●</span><span>19体のAIエージェント分業</span><span class="mq-dot">●</span><span>実在の事業で稼働中のサイト</span><span class="mq-dot">●</span></div></div></div>
 
 
 <footer>
